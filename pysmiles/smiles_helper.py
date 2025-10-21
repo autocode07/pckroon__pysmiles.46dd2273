@@ -511,15 +511,11 @@ def mark_aromatic_edges(mol):
     None
         `mol` is modified in-place.
     """
-    for cycle in nx.cycle_basis(mol):
-        for idx, jdx in mol.edges(nbunch=cycle):
-            if idx not in cycle or jdx not in cycle:
-                continue
-            if (mol.nodes[idx].get('aromatic', False)
-                    and mol.nodes[jdx].get('aromatic', False)):
-                mol.edges[idx, jdx]['order'] = 1.5
     for idx, jdx in mol.edges:
-        if 'order' not in mol.edges[idx, jdx]:
+        if (mol.nodes[idx].get('aromatic', False) and 
+            mol.nodes[jdx].get('aromatic', False)):
+            mol.edges[idx, jdx]['order'] = 1.5
+        elif 'order' not in mol.edges[idx, jdx]:
             mol.edges[idx, jdx]['order'] = 1
 
 
