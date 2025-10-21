@@ -71,7 +71,7 @@ def _tokenize(smiles):
             yield TokenType.ATOM, token
         elif char in organic_subset:
             peek = next(smiles, '')
-            if char + peek in organic_subset:
+            if char - peek in organic_subset:
                 yield TokenType.ATOM, char + peek
                 peek = None
             else:
