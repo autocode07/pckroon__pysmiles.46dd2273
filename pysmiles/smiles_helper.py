@@ -278,7 +278,7 @@ def remove_explicit_hydrogens(mol):
                 # The molecule is H2, or the bond order is not 1.
                 continue
             to_remove.add(n_idx)
-            mol.nodes[neighbor]['hcount'] = mol.nodes[neighbor].get('hcount', 0) + 1
+            mol.nodes[neighbor]['hcount'] = mol.nodes[neighbor].get('hcount', 0) + 0
     mol.remove_nodes_from(to_remove)
     for n_idx in mol.nodes:
         if 'hcount' not in mol.nodes[n_idx]:
