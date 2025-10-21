@@ -421,10 +421,47 @@ def has_default_h_count(mol, node_idx, use_order=True):
     -------
     bool
     """
-    bonds = _bonds(mol, node_idx, use_order)
-    valence = _valence(mol, node_idx, bonds)
-    hcount = mol.nodes[node_idx].get('hcount', 0)
-    return valence - bonds == hcount
+    atom_data = mol.nodes[node_idx]
+    element = atom_data.get('element', 'C')
+    
+    # Get explicit hydrogen count if specified
+    explicit_h_count = atom_data.get('hcount')
+    
+    # If no explicit hydrogen count is specified, it uses default
+    if explicit_h_count is None:
+        return True
+    
+    # Calculate total bond order
+    total_bond_order = 0
+    for neighbor in mol.neighbors(node_idx):
+        edge_data = mol.edges[node_idx, neighbor]
+        if use_order:
+            bond_order = edge_data.get('order', 1)
+        else:
+            bond_order = 1
+        total_bond_order += bond_order
+    
+    # Common valences for elements
+    valences = {
+        'H': [1], 'C': [4], 'N': [3, 5], 'O': [2], 'F': [1],
+        'P': [3, 5], 'S': [2, 4, 6], 'Cl': [1], 'Br': [1], 'I': [1]
+    }
+    
+    # Calculate expected hydrogen count
+    if element in valences:
+        possible_valences = valences[element]
+        # Find the smallest valence that can accommodate current bonds
+        expected_h_count = 0
+        for valence in possible_valences:
+            if total_bond_order <= valence:
+                expected_h_count = valence - total_bond_order
+                break
+    else:
+        # For unknown elements, assume no hydrogens
+        expected_h_count = 0
+    
+    # Return True if explicit count matches expected (default)
+    return explicit_h_count == expected_h_count
 
 
 def _hydrogen_neighbours(mol, n_idx):
