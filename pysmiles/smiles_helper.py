@@ -287,6 +287,14 @@ def remove_explicit_hydrogens(mol):
 
 def fill_valence(mol, respect_hcount=True, respect_bond_order=True,
                  max_bond_order=3):
+    for n_idx in mol:
+        node = mol.nodes[n_idx]
+        if 'hcount' in node and respect_hcount:
+            continue
+        missing = max(bonds_missing(mol, n_idx), 0)
+        node['hcount'] = node.get('hcount', 0) + missing
+    if not respect_bond_order:
+        increment_bond_orders(mol, max_bond_order=max_bond_order)
     """
     Sets the attribute 'hcount' on all nodes in `mol` that don't have it yet.
     The value to which it is set is based on the node's 'element', and the
@@ -311,14 +319,6 @@ def fill_valence(mol, respect_hcount=True, respect_bond_order=True,
     None
         `mol` is modified in-place.
     """
-    if not respect_bond_order:
-        increment_bond_orders(mol, max_bond_order=max_bond_order)
-    for n_idx in mol:
-        node = mol.nodes[n_idx]
-        if 'hcount' in node and respect_hcount:
-            continue
-        missing = max(bonds_missing(mol, n_idx), 0)
-        node['hcount'] = node.get('hcount', 0) + missing
 
 
 def bonds_missing(mol, node_idx, use_order=True):
