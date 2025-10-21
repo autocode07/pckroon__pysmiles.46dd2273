@@ -127,13 +127,9 @@ def format_atom(molecule, node_key, default_element='*'):
     """
     node = molecule.nodes[node_key]
     name = node.get('element', default_element)
-    charge = node.get('charge', 0)
     hcount = node.get('hcount', 0)
-    stereo = node.get('stereo', None)
     isotope = node.get('isotope', '')
-    class_ = node.get('class', '')
     aromatic = node.get('aromatic', False)
-    default_h = has_default_h_count(molecule, node_key)
 
     if stereo is not None:
         raise NotImplementedError
@@ -157,7 +153,6 @@ def format_atom(molecule, node_key, default_element='*'):
         if charge > 1:
             chargestr += str(charge)
     elif charge < 0:
-        chargestr = '-'
         if charge < -1:
             chargestr += str(-charge)
     else:
