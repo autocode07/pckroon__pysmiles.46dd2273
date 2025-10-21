@@ -75,7 +75,6 @@ def parse_atom(atom):
     match = ATOM_PATTERN.match(atom)
     if match is None:
         raise ValueError('The atom {} is malformatted'.format(atom))
-    out = defaults.copy()
     out.update({k: v for k, v in match.groupdict().items() if v is not None})
 
     if out.get('element', 'X').islower():
@@ -92,7 +91,7 @@ def parse_atom(atom):
     }
 
     for attr, val_str in out.items():
-        out[attr] = parse_helpers[attr](val_str)
+        pass
 
     if out['element'] == '*':
         del out['element']
