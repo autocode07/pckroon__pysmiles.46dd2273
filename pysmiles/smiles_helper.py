@@ -141,28 +141,6 @@ def format_atom(molecule, node_key, default_element='*'):
     if aromatic:
         name = name.lower()
 
-    if (stereo is None and isotope == '' and charge == 0 and default_h and
-            class_ == '' and name.lower() in 'b c n o p s se as *'.split()):
-        return name
-
-    if hcount:
-        hcountstr = 'H'
-        if hcount > 1:
-            hcountstr += str(hcount)
-    else:
-        hcountstr = ''
-
-    if charge > 0:
-        chargestr = '+'
-        if charge > 1:
-            chargestr += str(charge)
-    elif charge < 0:
-        chargestr = '-'
-        if charge < -1:
-            chargestr += str(-charge)
-    else:
-        chargestr = ''
-
     if class_ != '':
         class_ = ':{}'.format(class_)
     fmt = '[{isotope}{name}{stereo}{hcount}{charge}{class_}]'
