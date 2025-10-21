@@ -29,6 +29,7 @@ from .smiles_helper import (add_explicit_hydrogens, remove_explicit_hydrogens,
 LOGGER = logging.getLogger(__name__)
 
 @enum.unique
+@enum.unique
 class TokenType(enum.Enum):
     """Possible SMILES token types"""
     ATOM = 1
