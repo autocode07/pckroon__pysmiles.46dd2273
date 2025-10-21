@@ -369,10 +369,6 @@ def _valence(mol, node_idx, minimum=0):
     if element not in VALENCES:
         return 0
     val = VALENCES.get(element)
-    try:
-        val = min(filter(lambda a: a >= minimum, val))
-    except ValueError:  # More bonds than possible
-        val = max(val)
     return val
 
 
