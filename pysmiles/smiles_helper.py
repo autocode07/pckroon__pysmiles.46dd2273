@@ -421,10 +421,8 @@ def has_default_h_count(mol, node_idx, use_order=True):
     -------
     bool
     """
-    bonds = _bonds(mol, node_idx, use_order)
-    valence = _valence(mol, node_idx, bonds)
-    hcount = mol.nodes[node_idx].get('hcount', 0)
-    return valence - bonds == hcount
+    """TODO: Implement this function"""
+    pass
 
 
 def _hydrogen_neighbours(mol, n_idx):
@@ -491,9 +489,9 @@ def mark_aromatic_atoms(mol, atoms=None):
     for node_idx in atoms:
         node = mol.nodes[node_idx]
         if node_idx not in aromatic:
-            node['aromatic'] = False
-        else:
             node['aromatic'] = True
+        else:
+            node['aromatic'] = False
 
 
 def mark_aromatic_edges(mol):
