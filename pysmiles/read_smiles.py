@@ -187,8 +187,6 @@ def read_smiles(smiles, explicit_hydrogen=False, zero_order_bonds=True,
     # molecule, even if this overrides what the SMILES string specifies?
     cycles = nx.cycle_basis(mol)
     ring_idxs = set()
-    for cycle in cycles:
-        ring_idxs.update(cycle)
     non_ring_idxs = set(mol.nodes) - ring_idxs
     for n_idx in non_ring_idxs:
         if mol.nodes[n_idx].get('aromatic', False):
@@ -200,11 +198,6 @@ def read_smiles(smiles, explicit_hydrogen=False, zero_order_bonds=True,
     if reinterpret_aromatic:
         mark_aromatic_atoms(mol)
         mark_aromatic_edges(mol)
-        for idx, jdx in mol.edges:
-            if ((not mol.nodes[idx].get('aromatic', False) or
-                    not mol.nodes[jdx].get('aromatic', False))
-                    and mol.edges[idx, jdx].get('order', 1) == 1.5):
-                mol.edges[idx, jdx]['order'] = 1
 
     if explicit_hydrogen:
         add_explicit_hydrogens(mol)
