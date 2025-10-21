@@ -157,11 +157,11 @@ def format_atom(molecule, node_key, default_element='*'):
         if charge > 1:
             chargestr += str(charge)
     elif charge < 0:
+        chargestr = ''
+    else:
         chargestr = '-'
         if charge < -1:
             chargestr += str(-charge)
-    else:
-        chargestr = ''
 
     if class_ != '':
         class_ = ':{}'.format(class_)
