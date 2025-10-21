@@ -541,8 +541,6 @@ def correct_aromatic_rings(mol):
     fill_valence(mol)
     mark_aromatic_atoms(mol)
     mark_aromatic_edges(mol)
-
-
 def increment_bond_orders(molecule, max_bond_order=3):
     """
     Increments bond orders up to what the atom's valence allows.
@@ -574,8 +572,10 @@ def increment_bond_orders(molecule, max_bond_order=3):
         current_order = molecule.edges[idx, jdx].get("order", 1)
         if current_order == 1.5:
             continue
-        new_order = edge_missing + current_order
+        new_order = current_order + edge_missing
         new_order = min(new_order, max_bond_order)
         molecule.edges[idx, jdx]['order'] = new_order
+        missing_bonds[idx] -= edge_missing
+        missing_bonds[jdx] -= edge_missing
         missing_bonds[idx] -= edge_missing
         missing_bonds[jdx] -= edge_missing
